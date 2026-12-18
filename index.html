@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahara Experience — Marruecos | Uni Venture</title>
+  <style>
+    /* ==========================================
+       PALETA INSPIRADA EN EL DOSSIER
+       Puedes cambiar estos colores si quieres
+       ========================================== */
+    :root {
+      --bg: #faf6f0;
+      --bg-warm: #f2e8da;
+      --surface: #ffffff;
+      --sand: #ceb39a;
+      --terracotta: #b85d32;
+      --terracotta-dark: #944722;
+      --ocean: #3a5f7d;
+      --ocean-dark: #2a475f;
+      --gold: #d99b52;
+      --ink: #2c221d;
+      --muted: #66564d;
+      --border: #e5d8c8;
+      --ok: #2e6b46;
+      --ok-bg: #e7f4ec;
+      --no: #9d3a32;
+      --no-bg: #fbeceb;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(44, 34, 29, 0.08);
+      --max: 1080px;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0 0 0.75rem;
+    }
+
+    h1 { font-size: clamp(2.4rem, 5.5vw, 4.1rem); letter-spacing: 0.02em; }
+    h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+    h3 { font-size: 1.25rem; }
+
+    p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-warm {
+      background-color: var(--bg-warm);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-head {
+      max-width: 650px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--terracotta);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--terracotta-dark);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: rgba(255, 255, 255, 0.7);
+      color: #ffffff;
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Cabecera */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--serif);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terracotta), var(--gold));
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* Portada / Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(160deg, var(--ocean-dark) 0%, var(--ocean) 48%, #a65c37 100%);
+      color: #ffffff;
+      padding: 5.5rem 0 4.5rem;
+      overflow: hidden;
+    }
+
+    .hero-dunes {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 110px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero .eyebrow {
+      color: #f3c894;
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.08rem;
+      max-width: 520px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.4rem 0 2rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .price-card {
+      background: rgba(255, 250, 243, 0.96);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      text-align: center;
+    }
+
+    .price-card .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .price-amount {
+      font-family: var(--serif);
+      font-size: 3.4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0.25rem 0;
+      color: var(--ink);
+    }
+
+    .price-meta {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .price-list {
+      list-style: none;
+      padding: 1rem 0 1.25rem;
+      margin: 0 0 0.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.92rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .price-phone {
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .price-phone strong {
+      color: var(--ink);
+    }
+
+    /* ¿Por qué Marruecos? */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .quote-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .quote-box p:last-child {
+      margin-bottom: 0;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .mini-card span {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .mini-card h3 {
+      font-family: var(--sans);
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    /* Mapa e itinerario resumen */
+    .map-wrapper {
+      background: var(--ocean);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 4px solid #fff;
+    }
+
+    .map-wrapper svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .route-steps {
+      display: grid;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+
+    .route-step {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+    }
+
+    .route-day {
+      min-width: 64px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--terracotta);
+    }
+
+    .route-places {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    /* Día a día */
+    .days-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 1.25rem;
+      box-shadow: 0 4px 16px rgba(44, 34, 29, 0.04);
+    }
+
+    .day-num {
+      font-family: var(--serif);
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--terracotta);
+      border-right: 1px solid var(--border);
+      padding-right: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .day-num small {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .day-route {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ocean);
+      margin-bottom: 0.35rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .tag-in {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .tag-out {
+      background: var(--no-bg);
+      color: var(--no);
+    }
+
+    /* Qué incluye / No incluye */
+    .include-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .include-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+    }
+
+    .include-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.95rem;
+    }
+
+    .check-list li {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+
+    .check-list .mark-in {
+      color: var(--ok);
+      font-weight: 800;
+    }
+
+    .check-list .mark-out {
+      color: var(--no);
+      font-weight: 800;
+    }
+
+    /* Información práctica */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.3rem;
+    }
+
+    .info-card .k {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.35rem;
+    }
+
+    .info-card .v {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .info-card p {
+      font-size: 0.86rem;
+      margin: 0;
+    }
+
+    .notice-bar {
+      background: #fff5e6;
+      border: 1px solid #e7c89a;
+      color: #6b4313;
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    details.visa-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.5rem;
+    }
+
+    details.visa-box summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+    }
+
+    details.visa-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.visa-box summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      color: var(--terracotta);
+      font-weight: 400;
+    }
+
+    details.visa-box[open] summary::after {
+      content: "−";
+    }
+
+    .visa-search {
+      width: 100%;
+      max-width: 340px;
+      margin: 1rem 0;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .countries-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .country-chip {
+      font-size: 0.82rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: var(--bg-warm);
+      color: var(--ink);
+    }
+
+    .country-chip.hidden {
+      display: none;
+    }
+
+    /* Footer / Contacto final */
+    .cta-footer {
+      background: var(--ocean-dark);
+      color: #ffffff;
+      padding: 4rem 0 2.5rem;
+      text-align: center;
+    }
+
+    .cta-footer h2 {
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-footer p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .cta-phone {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: #f3c894;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    .footer-bottom {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split,
+      .include-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .section {
+        padding: 3.25rem 0;
+      }
+
+      .highlights-grid,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .day-card {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .day-num {
+        flex-direction: row;
+        gap: 0.5rem;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-right: 0;
+        padding-bottom: 0.6rem;
+        justify-content: flex-start;
+        font-size: 1.8rem;
+      }
+
+      .day-num small {
+        margin-bottom: 0;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.25rem;
+        gap: 0.9rem;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header class="header">
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <span class="brand-mark" aria-hidden="true">UV</span>
+        <span>UNI VENTURE</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#marruecos">Marruecos</a></li>
+        <li><a href="#ruta">Mapa y ruta</a></li>
+        <li><a href="#itinerario">Itinerario</a></li>
+        <li><a href="#incluye">Qué incluye</a></li>
+        <li><a href="#info">Antes de viajar</a></li>
+        <li><a href="#reservas">Reservas</a></li>
+      </ul>
+
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Uni Venture · Viajes en grupo</span>
+          <h1>SAHARA EXPERIENCE</h1>
+          <p>
+            Descubre Marrakech, el Alto Atlas, Ait Ben Haddou, las gargantas de Dadès y Todra, y pasa una noche inolvidable bajo las estrellas en una jaima bereber.
+          </p>
+
+          <div class="hero-badges">
+            <span class="pill">5 días · 4 noches</span>
+            <span class="pill">Salidas todos los días</span>
+            <span class="pill">Guía en español</span>
+            <span class="pill">Noche en el Sahara</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#reservas" class="btn btn-primary">Reservar plaza</a>
+            <a href="#itinerario" class="btn btn-outline">Ver itinerario</a>
+          </div>
+        </div>
+
+        <aside class="price-card" aria-label="Resumen del viaje">
+          <div class="label">Precio del tour</div>
+          <div class="price-amount">299 €</div>
+          <div class="price-meta">5 días · 4 noches</div>
+
+          <ul class="price-list">
+            <li>✓ Salidas todos los días</li>
+            <li>✓ Guía acompañante en español</li>
+            <li>✓ Paseo en camello y sandboarding</li>
+            <li>✓ Noche en jaima bereber con cena</li>
+          </ul>
+
+          <a href="tel:634324529" class="btn btn-primary" style="width: 100%;">Llamar: 634 32 45 29</a>
+          <div class="price-phone">¿Tienes dudas? <strong>Te atendemos en español</strong></div>
+        </aside>
+      </div>
+
+      <!-- Silueta decorativa de dunas -->
+      <svg class="hero-dunes" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,70 C240,120 480,10 720,60 C960,110 1200,20 1440,65 L1440,120 L0,120 Z" fill="rgba(250,246,240,0.28)"></path>
+        <path d="M0,90 C320,30 620,120 960,68 C1180,36 1320,85 1440,78 L1440,120 L0,120 Z" fill="#faf6f0"></path>
+      </svg>
+    </section>
+
+    <!-- ¿POR QUÉ MARRUECOS? -->
+    <section class="section" id="marruecos">
+      <div class="container split">
+        <div class="quote-box">
+          <span class="eyebrow">¿Por qué Marruecos?</span>
+          <h2>Un mundo de contrastes</h2>
+          <p>
+            Un país diverso y con mucho que ofrecer: sus colores, sabores, verdes montañas, playas y los paisajes imponentes del Sahara.
+          </p>
+          <p>
+            Mercados llenos de aromas, maravillas arquitectónicas y costumbres que te fascinarán desde el primer momento. La amabilidad es la esencia de la sociedad marroquí: siempre intentarán hacerte sentir como en casa.
+          </p>
+          <p>Bienvenido a un mundo nuevo. Bienvenido a Marruecos.</p>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="mini-card">
+            <span aria-hidden="true">🐪</span>
+            <h3>Paseo en camello</h3>
+            <p>Cruza las dunas al atardecer hasta llegar al campamento en pleno Sahara.</p>
+          </div>
+          <div class="mini-card">
+            <span aria-hidden="true">⛺</span>
+            <h3>Jaima bereber</h3>
+            <p>Té de menta, cena tradicional y música de tambores bajo las estrellas.</p>
+          </div>
+          <div class="mini-card">
+            <span aria-hidden="true">🏰</span>
+            <h3>Kasbahs y cañones</h3>
+            <p>Ait Ben Haddou, carretera de las Mil Kasbahs y las Gargantas de Todra.</p>
+          </div>
+          <div class="mini-card">
+            <span aria-hidden="true">🕌</span>
+            <h3>Medina de Marrakech</h3>
+            <p>Tour guiado por la Koutoubia, Palacio de la Bahía y plaza de Jemáa el Fna.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA Y RESUMEN DE RUTA -->
+    <section class="section section-warm" id="ruta">
+      <div class="container split">
+        <div class="map-wrapper" aria-label="Mapa ilustrado de la ruta por Marruecos">
+          <svg viewBox="0 0 600 450" role="img" aria-label="Mapa de Marruecos con la ruta Marrakech, Alto Atlas, Ait Ben Haddou, Dadès, Todra y Sahara">
+            <!-- Mar -->
+            <rect width="600" height="450" fill="#3a5f7d"></rect>
+
+            <!-- España -->
+            <path d="M235,0 L495,0 C475,28 430,45 365,48 C318,50 285,38 235,0 Z" fill="#f2e8da"></path>
+            <text x="360" y="25" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2" fill="#2c221d">ESPAÑA</text>
+
+            <!-- Marruecos -->
+            <path d="M312,62 L360,72 L430,84 L515,78 L600,88 L600,450 L36,450 L62,388 L90,338 L116,286 L158,242 L212,196 L252,158 L286,112 Z" fill="#ceb39a"></path>
+            <!-- Zona desierto clara -->
+            <path d="M380,450 C410,360 470,305 600,295 L600,450 Z" fill="#dfc8b0"></path>
+
+            <!-- Dunas y sol decorativos -->
+            <circle cx="536" cy="340" r="24" fill="#d99b52"></circle>
+            <path d="M445,405 Q495,358 545,405 T600,405 L600,435 L445,435 Z" fill="#b85d32"></path>
+            <path d="M420,420 Q475,380 530,420 T600,420 L600,450 L420,450 Z" fill="#9f4d27"></path>
+
+            <!-- Montañas Alto Atlas -->
+            <polygon points="240,334 256,304 272,334" fill="#7c6352"></polygon>
+            <polygon points="258,334 274,308 290,334" fill="#917663"></polygon>
+
+            <!-- Ruta punteada -->
+            <path d="M192,315 Q235,318 266,332 Q282,350 292,372 Q335,375 362,352 Q382,330 398,308 Q442,326 485,365"
+                  fill="none" stroke="#faf6f0" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"></path>
+
+            <!-- Ciudades de referencia -->
+            <g fill="#5b7688">
+              <circle cx="315" cy="74" r="4"></circle>
+              <circle cx="356" cy="112" r="4"></circle>
+              <circle cx="412" cy="162" r="4"></circle>
+              <circle cx="256" cy="160" r="4"></circle>
+              <circle cx="216" cy="198" r="4"></circle>
+              <circle cx="375" cy="206" r="4"></circle>
+              <circle cx="282" cy="252" r="4"></circle>
+              <circle cx="114" cy="306" r="4"></circle>
+            </g>
+
+            <g font-size="10.5" font-weight="600" fill="#2c221d" font-family="system-ui, sans-serif">
+              <text x="326" y="77">TÁNGER</text>
+              <text x="366" y="116">CHEFCHAOUEN</text>
+              <text x="422" y="166">FEZ</text>
+              <text x="246" y="156" text-anchor="end">RABAT</text>
+              <text x="206" y="195" text-anchor="end">CASABLANCA</text>
+              <text x="365" y="210" text-anchor="end">BOSQUE DE CEDROS</text>
+              <text x="282" y="242" text-anchor="middle">CASCADAS DE OUZOUD</text>
+              <text x="104" y="310" text-anchor="end">ESSAOUIRA</text>
+            </g>
+
+            <!-- Puntos de la ruta -->
+            <g fill="#b85d32" stroke="#ffffff" stroke-width="2">
+              <circle cx="192" cy="315" r="5.5"></circle>
+              <circle cx="266" cy="332" r="5"></circle>
+              <circle cx="292" cy="372" r="5.5"></circle>
+              <circle cx="362" cy="352" r="5"></circle>
+              <circle cx="398" cy="308" r="5"></circle>
+              <circle cx="485" cy="365" r="6"></circle>
+            </g>
+
+            <g font-size="11" font-weight="800" fill="#2c221d" font-family="system-ui, sans-serif">
+              <text x="192" y="299" text-anchor="middle">MARRAKECH</text>
+              <text x="266" y="298" text-anchor="middle" font-size="10">ALTO ATLAS</text>
+              <text x="288" y="395" text-anchor="middle">AIT BEN HADDOU</text>
+              <text x="368" y="374" text-anchor="middle">DADÈS</text>
+              <text x="402" y="294" text-anchor="middle">TODRA</text>
+              <text x="485" y="350" text-anchor="middle" fill="#7c3615">SAHARA</text>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <span class="eyebrow">5 días · 4 noches</span>
+          <h2>Resumen de la ruta</h2>
+          <p>
+            Vive la experiencia de pasar una noche en medio del desierto del Sahara y montar en camello, como lo han hecho los bereberes durante miles de años. Piérdete en los mercados de la medina de Marrakech, siéntete como un sultán… y muchas más aventuras.
+          </p>
+
+          <div class="route-steps">
+            <div class="route-step">
+              <span class="route-day">Día 1</span>
+              <span class="route-places">Marrakech</span>
+            </div>
+            <div class="route-step">
+              <span class="route-day">Día 2</span>
+              <span class="route-places">Ait Ben Haddou · Dadès</span>
+            </div>
+            <div class="route-step">
+              <span class="route-day">Día 3</span>
+              <span class="route-places">Todra · Sahara</span>
+            </div>
+            <div class="route-step">
+              <span class="route-day">Día 4</span>
+              <span class="route-places">Alto Atlas · Marrakech</span>
+            </div>
+            <div class="route-step">
+              <span class="route-day">Día 5</span>
+              <span class="route-places">Marrakech (tour guiado y regreso)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITINERARIO DÍA A DÍA -->
+    <section class="section" id="itinerario">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Itinerario día a día</span>
+          <h2>Tu aventura paso a paso</h2>
+          <p>Todo lo que recorreremos desde tu llegada a Marrakech hasta el regreso al aeropuerto.</p>
+        </div>
+
+        <div class="days-grid">
+          <article class="day-card">
+            <div class="day-num"><small>Día</small>01</div>
+            <div>
+              <span class="day-route">Marrakech</span>
+              <h3>Llegada a Marrakech</h3>
+              <p>
+                Recogida en el aeropuerto y traslado al hotel. Tiempo libre para un primer contacto con la ciudad. Puedes llegar a cualquier hora.
+              </p>
+              <div class="tags">
+                <span class="tag tag-in">✓ Traslado desde el aeropuerto</span>
+                <span class="tag tag-in">✓ Alojamiento</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <div class="day-num"><small>Día</small>02</div>
+            <div>
+              <span class="day-route">Marrakech · Ait Ben Haddou · Dadès Gorges</span>
+              <h3>Alto Atlas y Ait Ben Haddou</h3>
+              <p>
+                Cruzamos el Alto Atlas (2.260 m) con paradas panorámicas y visitamos la Kasbah de Ait Ben Haddou, Patrimonio de la Humanidad donde se rodaron <em>Gladiator</em> y <em>Game of Thrones</em>. Seguimos por la carretera de las Mil Kasbahs hasta el valle del Dadès.
+              </p>
+              <div class="tags">
+                <span class="tag tag-in">✓ Desayuno</span>
+                <span class="tag tag-in">✓ Cena</span>
+                <span class="tag tag-in">✓ Alojamiento</span>
+                <span class="tag tag-out">✕ Almuerzo</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <div class="day-num"><small>Día</small>03</div>
+            <div>
+              <span class="day-route">Dades Gorges · Todra Gorges · Sahara Desert</span>
+              <h3>Todra y noche en el Sahara</h3>
+              <p>
+                Recorremos las Gargantas de Todra, un cañón de más de 300 m de altura, y llegamos al desierto para ir en camello hasta el campamento. Puesta de sol, sandboarding, té de menta, cena tradicional y música bereber bajo las estrellas.
+              </p>
+              <div class="tags">
+                <span class="tag tag-in">✓ Desayuno</span>
+                <span class="tag tag-in">✓ Paseo en camello</span>
+                <span class="tag tag-in">✓ Fiesta bereber</span>
+                <span class="tag tag-in">✓ Cena y noche en jaima</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <div class="day-num"><small>Día</small>04</div>
+            <div>
+              <span class="day-route">Sahara Desert · Alto Atlas · Marrakech</span>
+              <h3>Amanecer en el Sahara</h3>
+              <p>
+                Amanecer opcional en las dunas y regreso a Marrakech, con llegada sobre las 19:30.
+              </p>
+              <div class="tags">
+                <span class="tag tag-in">✓ Desayuno</span>
+                <span class="tag tag-in">✓ Alojamiento</span>
+                <span class="tag tag-out">✕ Cena</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <div class="day-num"><small>Día</small>05</div>
+            <div>
+              <span class="day-route">Koutoubia · Palacio Bahía · Jemaa el Fna</span>
+              <h3>Tour guiado por Marrakech</h3>
+              <p>
+                Tour guiado de 9:00 a 13:00: minarete de la Koutoubia, Palacio de la Bahía y plaza de Jemáa el Fna, Patrimonio de la Humanidad. Después, traslado al aeropuerto (2 horas antes del vuelo).
+              </p>
+              <div class="tags">
+                <span class="tag tag-in">✓ Desayuno</span>
+                <span class="tag tag-in">✓ Tour guiado</span>
+                <span class="tag tag-in">✓ Traslado al aeropuerto</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUÉ INCLUYE -->
+    <section class="section section-warm" id="incluye">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">El tour · 299 €</span>
+          <h2>Qué incluye y qué no incluye</h2>
+          <p>Detalle transparente de los servicios incluidos en la tarifa de 5 días y 4 noches.</p>
+        </div>
+
+        <div class="include-grid">
+          <div class="include-card">
+            <h3><span style="color: var(--ok);">✓</span> Incluido</h3>
+            <ul class="check-list">
+              <li><span class="mark-in">✓</span><span>Traslados del aeropuerto, de llegada y de regreso</span></li>
+              <li><span class="mark-in">✓</span><span>Traslados entre ciudades (en 4x4 o minibús, según el número de pasajeros)</span></li>
+              <li><span class="mark-in">✓</span><span>Gasolina, peajes y gastos asociados</span></li>
+              <li><span class="mark-in">✓</span><span>Guía acompañante que habla español</span></li>
+              <li><span class="mark-in">✓</span><span>Alojamiento (4 noches)</span></li>
+              <li><span class="mark-in">✓</span><span>Desayunos (4) y cenas (2)</span></li>
+              <li><span class="mark-in">✓</span><span>Paseo en camello hasta el campamento (uno por persona)</span></li>
+              <li><span class="mark-in">✓</span><span>Noche en el campamento del desierto (jaimas bereberes)</span></li>
+              <li><span class="mark-in">✓</span><span>Fiesta bereber de tambores en el campamento</span></li>
+              <li><span class="mark-in">✓</span><span>Sandboarding en el desierto</span></li>
+            </ul>
+          </div>
+
+          <div class="include-card">
+            <h3><span style="color: var(--no);">✕</span> No incluido</h3>
+            <ul class="check-list">
+              <li><span class="mark-out">✕</span><span>Billetes de avión</span></li>
+              <li><span class="mark-out">✕</span><span>Cena en Marrakech</span></li>
+              <li><span class="mark-out">✕</span><span>Seguro de viaje</span></li>
+              <li><span class="mark-out">✕</span><span>Almuerzos y bebidas</span></li>
+              <li><span class="mark-out">✕</span><span>Entradas a monumentos</span></li>
+              <li><span class="mark-out">✕</span><span>Actividades extra como cuatrimoto, buggies o 4x4</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFORMACIÓN PRÁCTICA -->
+    <section class="section" id="info">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Antes de viajar</span>
+          <h2>Información útil</h2>
+          <p>Datos básicos para preparar tu viaje a Marruecos sin sorpresas.</p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="k">Fechas de salida</div>
+            <div class="v">Todos los días</div>
+            <p>Salidas diarias durante todo el año.</p>
+          </div>
+          <div class="info-card">
+            <div class="k">Vacunas</div>
+            <div class="v">Ninguna obligatoria</div>
+            <p>No se exige ninguna vacuna para entrar.</p>
+          </div>
+          <div class="info-card">
+            <div class="k">Idioma</div>
+            <div class="v">Bereber y árabe</div>
+            <p>También se habla francés, español e inglés en gran parte del territorio.</p>
+          </div>
+          <div class="info-card">
+            <div class="k">Moneda</div>
+            <div class="v">Dirham marroquí (MAD / DH)</div>
+            <p>También se aceptan con bastante frecuencia euros y dólares estadounidenses.</p>
+          </div>
+        </div>
+
+        <div class="notice-bar">
+          ⚠ Aviso importante: Los drones están prohibidos en Marruecos.
+        </div>
+
+        <details class="visa-box">
+          <summary>Pasaportes que no requieren visado (consultar lista)</summary>
+          <input type="search" id="countrySearch" class="visa-search" placeholder="Buscar país..." aria-label="Buscar país en la lista de exención de visado">
+          <div class="countries-grid" id="countriesGrid">
+            <span class="country-chip">Alemania</span>
+            <span class="country-chip">Andorra</span>
+            <span class="country-chip">Arabia Saudí</span>
+            <span class="country-chip">Argelia</span>
+            <span class="country-chip">Argentina</span>
+            <span class="country-chip">Australia</span>
+            <span class="country-chip">Austria</span>
+            <span class="country-chip">Bahréin</span>
+            <span class="country-chip">Bélgica</span>
+            <span class="country-chip">Brasil</span>
+            <span class="country-chip">Bulgaria</span>
+            <span class="country-chip">Canadá</span>
+            <span class="country-chip">Chile</span>
+            <span class="country-chip">China</span>
+            <span class="country-chip">Chipre</span>
+            <span class="country-chip">Colombia</span>
+            <span class="country-chip">Corea del Sur</span>
+            <span class="country-chip">Costa de Marfil</span>
+            <span class="country-chip">Croacia</span>
+            <span class="country-chip">Dinamarca</span>
+            <span class="country-chip">Emiratos Árabes Unidos</span>
+            <span class="country-chip">Eslovaquia</span>
+            <span class="country-chip">Eslovenia</span>
+            <span class="country-chip">España</span>
+            <span class="country-chip">Estados Unidos</span>
+            <span class="country-chip">Estonia</span>
+            <span class="country-chip">Filipinas</span>
+            <span class="country-chip">Finlandia</span>
+            <span class="country-chip">Francia</span>
+            <span class="country-chip">Grecia</span>
+            <span class="country-chip">Guinea</span>
+            <span class="country-chip">Holanda</span>
+            <span class="country-chip">Hong Kong</span>
+            <span class="country-chip">Hungría</span>
+            <span class="country-chip">Indonesia</span>
+            <span class="country-chip">Irlanda</span>
+            <span class="country-chip">Islandia</span>
+            <span class="country-chip">Italia</span>
+            <span class="country-chip">Japón</span>
+            <span class="country-chip">Kuwait</span>
+            <span class="country-chip">Libia</span>
+            <span class="country-chip">Liechtenstein</span>
+            <span class="country-chip">Lituania</span>
+            <span class="country-chip">Luxemburgo</span>
+            <span class="country-chip">Mali</span>
+            <span class="country-chip">Malta</span>
+            <span class="country-chip">México</span>
+            <span class="country-chip">Mónaco</span>
+            <span class="country-chip">Nigeria</span>
+            <span class="country-chip">Noruega</span>
+            <span class="country-chip">Nueva Zelanda</span>
+            <span class="country-chip">Omán</span>
+            <span class="country-chip">Perú</span>
+            <span class="country-chip">Polonia</span>
+            <span class="country-chip">Portugal</span>
+            <span class="country-chip">Puerto Rico</span>
+            <span class="country-chip">Qatar</span>
+            <span class="country-chip">Reino Unido</span>
+            <span class="country-chip">República Checa</span>
+            <span class="country-chip">República Dominicana</span>
+            <span class="country-chip">Rumanía</span>
+            <span class="country-chip">Senegal</span>
+            <span class="country-chip">Singapur</span>
+            <span class="country-chip">Suecia</span>
+            <span class="country-chip">Suiza</span>
+            <span class="country-chip">Túnez</span>
+            <span class="country-chip">Turquía</span>
+          </div>
+          <p style="font-size: 0.88rem; margin: 0;">
+            En caso de no poseer alguno de estos pasaportes será necesario un visado. Contáctanos y te ayudaremos a gestionarlo. Información orientativa: recomendamos comprobar los requisitos de entrada vigentes antes de viajar.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACTO Y PIE DE PÁGINA -->
+  <footer class="cta-footer" id="reservas">
+    <div class="container">
+      <span class="eyebrow" style="color: #f3c894;">Uni Venture</span>
+      <h2>Tu puerta a la aventura</h2>
+      <p>Reserva tu plaza para Sahara Experience (5 días · 4 noches · 299 €).</p>
+      <a href="tel:634324529" class="cta-phone">634 32 45 29</a>
+      <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem;">
+        <a href="tel:634324529" class="btn btn-primary">Llamar ahora</a>
+        <a href="#inicio" class="btn btn-outline">Volver arriba</a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Uni Venture — Sahara Experience</span>
+        <span>Salidas todos los días · Guía en español</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Año actual
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Menú móvil
+      const menuBtn = document.getElementById("menuBtn");
+      const navLinks = document.getElementById("navLinks");
+
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener("click", () => {
+          const open = navLinks.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", String(open));
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Buscador sencillo de países sin visado
+      const searchInput = document.getElementById("countrySearch");
+      const chips = document.querySelectorAll(".country-chip");
+
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          const query = searchInput.value
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim();
+
+          chips.forEach((chip) => {
+            const text = chip.textContent
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "");
+            chip.classList.toggle("hidden", query !== "" && !text.includes(query));
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
